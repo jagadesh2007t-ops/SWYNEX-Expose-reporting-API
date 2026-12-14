@@ -1,0 +1,12 @@
+test_id,test_case,,expected,,,,,,,,observed,,,,,,Pass/Fail,evidence
+T01,Normal input,,"HTTP 200 with accurate JSON totals (invoice_count, subtotal, total_tax, grand_total)",,,,,,,,"  ""customer_code"": ""Customer Code 1"",",,,,,,pass ,http://127.0.0.1:8000/summary?customer=Customer%20Code%201
+,,,,,,,,,,,"  ""invoice_count"": 32,",,,,,,,
+,,,,,,,,,,,"  ""total_quantity"": 178,",,,,,,,
+,,,,,,,,,,,"  ""subtotal"": ""47906.00"",",,,,,,,
+,,,,,,,,,,,"  ""total_tax"": ""5450.14"",",,,,,,,
+,,,,,,,,,,,"  ""grand_total"": ""53356.14""",,,,,,,
+T02 ,Missing empty input,,HTTP 400 error message without crashing,,,,,,,,"error: ""Missing required 'customer' query parameter.""",,,,,,Pass,http://127.0.0.1:8000/summary?customer=
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+T03,Constraint violation,,HTTP 404 error message rejecting invalid ID,,,,,,,,"  ""error"": ""Customer 'INVALID-999' not found or has no valid records.""",,,,,,Pass,http://127.0.0.1:8000/summary?customer=INVALID-999
